@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حجز ملاعب نادي الكهرباء ⚽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090b;--panel:#11161a;--panel2:#171e23;--line:#243038;--txt:#e8f1ee;--mut:#8a9ba3;--green:#2dff8a;--cyan:#27e3ff;--red:#ff4d6a;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;
+background-image:radial-gradient(900px 500px at 85% -10%,rgba(45,255,138,.10),transparent 60%),radial-gradient(800px 500px at 0% 20%,rgba(39,227,255,.08),transparent 60%);padding-top:env(safe-area-inset-top)}
+button,input{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:99;transition:opacity .5s,visibility .5s}
+#loader.off{opacity:0;visibility:hidden}
+.ball{font-size:64px;animation:roll 1.2s linear infinite;filter:drop-shadow(0 0 14px var(--green))}
+@keyframes roll{to{transform:rotate(360deg)}}
+.bar{width:180px;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--green),var(--cyan));animation:slide 1s ease-in-out infinite alternate}
+@keyframes slide{from{margin-right:0}to{margin-right:60%}}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(7,9,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:1.15rem;display:flex;align-items:center;gap:8px;color:var(--green);text-shadow:0 0 14px rgba(45,255,138,.6);white-space:nowrap}
+.tabs{display:flex;gap:6px;background:var(--panel);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.tabs a{padding:8px 18px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:700;font-size:.95rem;transition:.25s;white-space:nowrap}
+.tabs a.on{background:linear-gradient(135deg,var(--green),var(--cyan));color:#02110a;box-shadow:0 0 18px rgba(45,255,138,.5)}
+.clock{text-align:left;direction:ltr;font-size:.8rem;color:var(--mut);line-height:1.3}
+.clock b{display:block;font-size:1.1rem;color:var(--cyan);text-shadow:0 0 10px rgba(39,227,255,.6)}
+main{flex:1;width:100%;max-width:1100px;margin:auto;padding:22px 16px}
+.hero{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:22px}
+.hcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:.25s}
+.hcard:hover{border-color:var(--green);box-shadow:0 0 22px rgba(45,255,138,.2)}
+.cta{margin-right:auto;color:var(--cyan);font-weight:800;font-size:.9rem;white-space:nowrap}
+.home-t{text-align:center;margin:8px 0 22px}.home-t h2{font-size:clamp(1.4rem,5vw,2.3rem);font-weight:900;color:var(--green);text-shadow:0 0 18px rgba(45,255,138,.6)}.home-t p{color:var(--mut);margin-top:6px}
+.hcard .ic{font-size:2.4rem}.hcard h3{font-size:1.05rem}.hcard p{font-size:.85rem;color:var(--mut)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-left:6px;animation:pulse 1.6s infinite}
+.dot.full{background:var(--red);box-shadow:0 0 10px var(--red)}
+@keyframes pulse{50%{opacity:.35}}
+.page{display:none}.page.on{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.pitch{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;margin-bottom:18px;overflow:hidden;background:linear-gradient(180deg,#0b1a12,#0a120e)}
+.pitch:before{content:"";position:absolute;inset:10px;border:2px solid rgba(45,255,138,.25);border-radius:12px;pointer-events:none}
+.pitch:after{content:"";position:absolute;top:10px;bottom:10px;left:50%;width:2px;background:rgba(45,255,138,.2);pointer-events:none}
+.pitch h2{position:relative;z-index:1;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:900;color:var(--green);text-shadow:0 0 18px rgba(45,255,138,.7),0 0 40px rgba(45,255,138,.3);animation:glow 3s ease-in-out infinite}
+.pitch p{position:relative;z-index:1;color:var(--mut)}
+@keyframes glow{50%{text-shadow:0 0 8px rgba(45,255,138,.5)}}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.box h4{margin-bottom:12px;font-size:1.05rem}
+label{display:block;font-size:.88rem;color:var(--mut);margin:12px 0 6px}
+input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:1rem;transition:.2s}
+input:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(39,227,255,.3);outline:0}
+input[type=date]{color-scheme:dark}
+.dur{display:flex;gap:8px}
+.dur button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:700;cursor:pointer;transition:.2s}
+.dur button.on{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px rgba(39,227,255,.35)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.slot{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;transition:.2s;min-height:74px}
+.slot b{display:block;font-size:1rem;direction:ltr}
+.slot span{font-size:.8rem;font-weight:700}
+.slot.free{border-color:rgba(45,255,138,.45)}.slot.free span{color:var(--green)}
+.slot.free:hover{box-shadow:0 0 16px rgba(45,255,138,.35);transform:translateY(-2px)}
+.slot.sel{background:linear-gradient(135deg,rgba(45,255,138,.25),rgba(39,227,255,.25));border-color:var(--cyan);box-shadow:0 0 20px rgba(39,227,255,.5)}
+.slot.sel span{color:var(--cyan)}
+.slot.taken{border-color:rgba(255,77,106,.4);background:#1a1114;cursor:not-allowed}.slot.taken span{color:var(--red)}
+.slot.past{opacity:.35;cursor:not-allowed}.slot.past span{color:var(--mut)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin-top:12px}
+.sum{margin-top:14px;padding:12px;border-radius:12px;background:var(--panel2);font-size:.92rem;min-height:48px;line-height:1.7}
+.go{width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;font-size:1.05rem;font-weight:900;cursor:pointer;color:#02110a;background:linear-gradient(135deg,var(--green),var(--cyan));box-shadow:0 0 24px rgba(45,255,138,.45);transition:.2s}
+.go:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(45,255,138,.7)}.go:disabled{opacity:.6;cursor:wait}
+.mode{font-size:.78rem;color:var(--mut);margin-top:10px}
+/* toast + modal */
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,30px);background:var(--panel);border:1px solid var(--red);color:var(--txt);padding:12px 18px;border-radius:14px;box-shadow:0 0 24px rgba(255,77,106,.35);opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:70}
+#modal.on{display:flex}
+.mc{background:var(--panel);border:1px solid var(--green);border-radius:var(--r);padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:0 0 40px rgba(45,255,138,.3);animation:in .3s}
+.mc h3{color:var(--green);margin-bottom:8px;font-size:1.3rem}.mc p{color:var(--mut);line-height:1.8;margin-bottom:12px;font-size:.92rem}
+.mc a,.mc button{display:block;width:100%;margin-top:8px;padding:12px;border-radius:12px;font-weight:800;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel2)}
+.mc a{background:#25d366;color:#04200e;border:0}
+/* footer */
+footer{border-top:1px solid var(--line);background:#05070809;padding:22px 16px calc(22px + env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:.9rem}
+footer div+div{margin-top:8px}
+.sh{display:inline-block;font-weight:900;font-size:1.5rem;letter-spacing:3px;color:var(--cyan);text-decoration:none;cursor:pointer;position:relative;overflow:hidden;padding:0 4px;direction:ltr;text-shadow:0 0 8px var(--cyan),0 0 22px var(--cyan),0 0 44px rgba(39,227,255,.6);animation:neon 2.4s ease-in-out infinite}
+.sh:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);transition:left .7s}
+.sh:hover:after{left:130%}
+@keyframes neon{50%{text-shadow:0 0 4px var(--cyan),0 0 12px var(--cyan),0 0 26px rgba(39,227,255,.5);color:#8ff1ff}}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.nav{justify-content:center}.clock{display:none}.slots{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.slot{padding:10px 4px;min-height:68px}.slot b{font-size:.92rem}.tabs a{padding:8px 12px;font-size:.88rem}.box{padding:14px}main{padding:16px 12px}.pitch{padding:18px 14px}}
+@media(max-width:380px){.brand{font-size:1rem}.tabs a{padding:7px 9px;font-size:.8rem}.hcard{padding:16px 12px}.cta{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="ball">⚽</div><div class="bar"><i></i></div><b style="color:var(--green)">نادي الكهرباء</b></div>
+
+<nav><div class="nav">
+  <a class="brand" href="#home" style="text-decoration:none">⚡ نادي الكهرباء</a>
+  <div class="tabs"><a href="#home" data-p="home">🏠 الرئيسية</a><a href="#five" data-p="five">⚽ الخماسي</a><a href="#seven" data-p="seven">⚽ السباعي</a></div>
+  <div class="clock"><b id="clk">--:--:--</b><span id="dte"></span></div>
+</div></nav>
+
+<main>
+  <section class="page" id="pg-home">
+    <div class="home-t"><h2>اختر الملعب الذي تريد حجزه</h2><p>المواعيد من 12 ظهراً حتى 2 صباحاً</p></div>
+    <div class="hero" id="hero"></div>
+  </section>
+  <section class="page" id="pg-five"></section>
+  <section class="page" id="pg-seven"></section>
+</main>
+
+<footer>
+  <div>جميع الحقوق محفوظة © 2026 نادي الكهرباء</div>
+  <div>تم تطوير هذا الموقع بواسطة <a class="sh" id="shefra" role="button" href="#" aria-label="SHEFRA واتساب">SHEFRA</a></div>
+</footer>
+
+<div id="toast" role="alert"></div>
+<div id="modal"><div class="mc" id="mc"></div></div>
+
+<script type="module">
+/* ============================================================
+   الإعدادات — عدّل من هنا بسهولة
+   ============================================================ */
+const WHATSAPP_NUMBER = "201157775304";          // استقبال الحجوزات
+const DEV_NUMBER      = "201091462051";          // SHEFRA
+const START_HOUR = 12;   // أول ساعة حجز (12 = 12 الظهر)
+const END_HOUR   = 26;   // نهاية آخر ساعة (26 = 2 بعد منتصف الليل)
+const MAX_DAYS_AHEAD = 60;
+
+const FIELDS = {
+  five:  { name: "الملعب الخماسي", short: "الخماسي", icon: "⚽", start: START_HOUR, end: END_HOUR },
+  seven: { name: "الملعب السباعي", short: "السباعي", icon: "⚽", start: START_HOUR, end: END_HOUR }
+};
+
+/* أنشئ مشروع Firebase ثم الصق بياناته هنا (انظر الشرح في الرد) */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBPIHusubMt4GciAIl2VBUXRashGakQS6c",
+  authDomain: "malaeib-alkahraba.firebaseapp.com",
+  projectId: "malaeib-alkahraba",
+  storageBucket: "malaeib-alkahraba.firebasestorage.app",
+  messagingSenderId: "453661344040",
+  appId: "1:453661344040:web:1fd36b253076784abed01d"
+};
+
+/* ============================================================
+   طبقة البيانات: Firestore (مشتركة وذرّية) أو LocalStorage (احتياطي محلي)
+   كل ساعة = مستند واحد id = field_date_hour  → الحجز المزدوج مستحيل
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const FB_ON = !FIREBASE_CONFIG.apiKey.startsWith("YOUR");
+let fs = null, db = null;
+
+const LS = "kahraba_bookings_v1";
+const lsRead = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch { return {}; } };
+const lsWrite = o => { try { localStorage.setItem(LS, JSON.stringify(o)); } catch {} };
+const docId = (f, d, h) => `${f}_${d}_${h}`;
+
+const store = {
+  async init() {
+    if (!FB_ON) return;
+    const V = "10.12.2", B = `https://www.gstatic.com/firebasejs/${V}/`;
+    const [app, fsm] = await Promise.all([import(B + "firebase-app.js"), import(B + "firebase-firestore.js")]);
+    fs = fsm; db = fs.getFirestore(app.initializeApp(FIREBASE_CONFIG));
+  },
+  // يستمع للتغيرات لحظياً ويرجع دالة إلغاء الاشتراك
+  watch(field, date, cb) {
+    if (FB_ON) {
+      const q = fs.query(fs.collection(db, "bookings"), fs.where("field", "==", field), fs.where("date", "==", date));
+      return fs.onSnapshot(q, snap => cb(new Set(snap.docs.map(d => d.data().hour))),
+        () => toast("تعذر الاتصال بقاعدة البيانات، تحقق من الإعدادات"));
+    }
+    const run = () => { const o = lsRead(); cb(new Set(Object.values(o).filter(b => b.field === field && b.date === date).map(b => b.hour))); };
+    run(); const h = e => { if (e.key === LS) run(); }; addEventListener("storage", h);
+    return () => removeEventListener("storage", h);
+  },
+  // حجز ذرّي لكل الساعات المطلوبة (كلها أو لا شيء)
+  async book(field, date, hours, name) {
+    const ids = hours.map(h => docId(field, date, h));
+    if (FB_ON) {
+      await fs.runTransaction(db, async tx => {
+        const refs = ids.map(id => fs.doc(db, "bookings", id));
+        const snaps = await Promise.all(refs.map(r => tx.get(r)));
+        if (snaps.some(s => s.exists())) throw new Error("TAKEN");
+        refs.forEach((r, i) => tx.set(r, { field, date, hour: hours[i], name, createdAt: fs.serverTimestamp() }));
+      });
+    } else {
+      const o = lsRead();
+      if (ids.some(id => o[id])) throw new Error("TAKEN");
+      ids.forEach((id, i) => o[id] = { field, date, hour: hours[i], name });
+      lsWrite(o);
+    }
+  }
+};
+
+/* ============================================================
+   أدوات مساعدة
+   ============================================================ */
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fmt = h => { const x = h % 24, p = x >= 12 ? "م" : "ص", y = x % 12 || 12; return `${pad(y)}:00 ${p}`; };
+const dObj = s => new Date(s + "T00:00:00");
+const fullDate = s => dObj(s).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+const dayName = s => dObj(s).toLocaleDateString("ar-EG", { weekday: "long" });
+const waLink = (num, msg) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+let tt;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 3200); }
+// "يوم العمل": قبل الساعة 2 صباحاً ما زلنا في يوم الأمس
+function bizToday() { const n = new Date(); if (n.getHours() < END_HOUR - 24) n.setDate(n.getDate() - 1); return iso(n); }
+// الساعة ماضية إذا بدأ وقتها الفعلي (الساعات ≥ 24 تقع بعد منتصف الليل)
+function slotPast(date, h) { const d = dObj(date); d.setHours(h); return d <= new Date(); }
+const late = c => c.some(h => h >= 24) ? "\n(ملحوظة: الساعات بعد 12 منتصف الليل تكون في اليوم التالي)" : "";
+const status = {}; // حالة كل ملعب لعرضها في الأعلى
+
+/* ============================================================
+   وحدة ملعب مستقلة — لكل ملعب حالته ووظائفه الخاصة
+   ============================================================ */
+function createField(key) {
+  const cfg = FIELDS[key], root = $("#pg-" + key);
+  const S = { date: bizToday(), dur: 1, sel: null, taken: new Set(), unwatch: null, busy: false };
+  const hours = []; for (let h = cfg.start; h < cfg.end; h++) hours.push(h);
+  const maxD = new Date(); maxD.setDate(maxD.getDate() + MAX_DAYS_AHEAD);
+
+  root.innerHTML = `
+    <div class="pitch"><h2>${cfg.icon} ${cfg.name}</h2><p>اختر اليوم والساعة ثم أكّد طلب الحجز عبر واتساب</p></div>
+    <div class="grid2">
+      <div class="box"><h4>🕒 الساعات المتاحة</h4><div class="slots" id="${key}-slots"></div>
+        <div class="legend"><span><span class="dot"></span>متاح</span><span><span class="dot full"></span>محجوز</span><span>⬜ انتهى وقته</span></div></div>
+      <div class="box"><h4>📋 بيانات الحجز</h4>
+        <label for="${key}-date">تاريخ الحجز</label><input type="date" id="${key}-date" min="${bizToday()}" max="${iso(maxD)}" value="${S.date}">
+        <label>مدة الحجز</label><div class="dur"><button type="button" data-d="1" class="on">ساعة واحدة</button><button type="button" data-d="2">ساعتان متتاليتان</button></div>
+        <label for="${key}-name">اسم صاحب الحجز</label><input id="${key}-name" maxlength="40" placeholder="اكتب اسمك" autocomplete="name">
+        <div class="sum" id="${key}-sum">اختر ساعة من الجدول</div>
+        <button class="go" id="${key}-go">تأكيد الحجز</button>
+        <div class="mode">${FB_ON ? "🟢 الحجوزات مشتركة لحظياً بين جميع المستخدمين" : "🟠 وضع تجريبي محلي: الحجوزات محفوظة على هذا الجهاز فقط (فعّل Firebase للمشاركة)"}</div></div>
+    </div>`;
+
+  const slotsEl = $(`#${key}-slots`), sumEl = $(`#${key}-sum`);
+  const covered = () => S.sel === null ? [] : Array.from({ length: S.dur }, (_, i) => S.sel + i);
+  const ok = h => h >= cfg.start && h < cfg.end && !S.taken.has(h) && !slotPast(S.date, h);
+
+  function render() {
+    // أزل الاختيار إن أصبح غير صالح (مثلاً حجزه شخص آخر)
+    if (S.sel !== null && !covered().every(ok)) S.sel = null;
+    const sel = new Set(covered());
+    slotsEl.innerHTML = "";
+    hours.forEach(h => {
+      const b = document.createElement("button");
+      const taken = S.taken.has(h), past = slotPast(S.date, h);
+      b.type = "button";
+      b.className = "slot " + (sel.has(h) ? "sel" : taken ? "taken" : past ? "past" : "free");
+      b.innerHTML = `<b>${fmt(h)}</b><span>${sel.has(h) ? "مختار" : taken ? "محجوز" : past ? "انتهى" : "متاح"}</span>`;
+      b.disabled = taken || past;
+      b.onclick = () => pick(h);
+      slotsEl.appendChild(b);
+    });
+    const c = covered();
+    sumEl.innerHTML = c.length
+      ? `📅 ${dayName(S.date)} ${fullDate(S.date)}<br>⏰ من ${fmt(c[0])} إلى ${fmt(c[c.length - 1] + 1)} (${S.dur === 1 ? "ساعة" : "ساعتان"})${late(c).replace(/\n/g, "<br>")}`
+      : "اختر ساعة من الجدول";
+    const free = hours.filter(ok).length;
+    if (S.date === bizToday()) { status[key] = free; renderHero(); }
+  }
+  function pick(h) {
+    const need = Array.from({ length: S.dur }, (_, i) => h + i);
+    if (!need.every(ok)) return toast(S.dur === 2 ? "الساعة التالية غير متاحة، اختر وقتاً آخر أو ساعة واحدة" : "هذه الساعة غير متاحة");
+    S.sel = h; render();
+  }
+  function watch() {
+    S.unwatch && S.unwatch();
+    S.taken = new Set();
+    S.unwatch = store.watch(key, S.date, set => { S.taken = set; render(); });
+  }
+  root.querySelectorAll(".dur button").forEach(b => b.onclick = () => {
+    S.dur = +b.dataset.d; root.querySelectorAll(".dur button").forEach(x => x.classList.toggle("on", x === b)); render();
+  });
+  $(`#${key}-date`).onchange = e => {
+    if (!e.target.value || e.target.value < bizToday()) { e.target.value = S.date; return toast("اختر تاريخاً صحيحاً"); }
+    S.date = e.target.value; S.sel = null; watch(); render();
+  };
+  $(`#${key}-go`).onclick = async e => {
+    if (S.busy) return;
+    const name = $(`#${key}-name`).value.trim();
+    if (!name) return toast("من فضلك اكتب اسم صاحب الحجز");
+    if (!S.date) return toast("من فضلك اختر تاريخ الحجز");
+    if (S.sel === null) return toast("من فضلك اختر وقتاً متاحاً");
+    const c = covered(); if (!c.every(ok)) return toast("الوقت المختار لم يعد متاحاً");
+    S.busy = true; e.target.disabled = true;
+    try {
+      await store.book(key, S.date, c, name);
+      const dur = S.dur === 1 ? "ساعة واحدة" : "ساعتان";
+      const msg = `⚽ طلب حجز جديد - نادي الكهرباء\n\n- اسم الملعب: ${cfg.short}\n- اسم صاحب الحجز: ${name}\n- تاريخ الحجز: ${fullDate(S.date)}\n- يوم الحجز: ${dayName(S.date)}\n- وقت الحجز: من ${fmt(c[0])} إلى ${fmt(c[c.length - 1] + 1)}\n- مدة الحجز: ${dur}${late(c)}`;
+      const url = waLink(WHATSAPP_NUMBER, msg);
+      showModal(url);
+      window.open(url, "_blank", "noopener");
+      S.sel = null; render();
+    } catch (err) {
+      toast(err.message === "TAKEN" ? "عذراً، تم حجز هذا الوقت للتو. اختر وقتاً آخر" : "حدث خطأ أثناء الحجز، حاول مرة أخرى");
+      S.sel = null; render();
+    } finally { S.busy = false; e.target.disabled = false; }
+  };
+  setInterval(render, 60000); // تحديث الساعات الماضية
+  watch(); render();
+}
+
+function showModal(url) {
+  $("#mc").innerHTML = `<h3>✅ تم تجهيز طلب الحجز</h3>
+    <p>تم حجز الوقت مبدئياً لك. أرسل رسالة واتساب الآن لإتمام الطلب. <b>الحجز لا يُعتبر مؤكداً نهائياً</b> إلا بعد ردّ إدارة النادي عليك.</p>
+    <a href="${url}" target="_blank" rel="noopener">فتح واتساب وإرسال الطلب</a><button id="mx">إغلاق</button>`;
+  $("#modal").classList.add("on");
+  $("#mx").onclick = () => $("#modal").classList.remove("on");
+}
+$("#modal").onclick = e => { if (e.target.id === "modal") e.target.classList.remove("on"); };
+
+/* ============================================================
+   الواجهة العامة: الهيرو، التنقل، الساعة، SHEFRA
+   ============================================================ */
+function renderHero() {
+  $("#hero").innerHTML = Object.entries(FIELDS).map(([k, f]) => {
+    const n = status[k]; const full = n === 0;
+    return `<div class="hcard" data-go="${k}"><div class="ic">${f.icon}</div><div><h3>${f.name}</h3>
+      <p><span class="dot ${full ? "full" : ""}"></span>${n === undefined ? "جاري التحميل..." : full ? "لا توجد ساعات متاحة اليوم" : `${n} ساعة متاحة اليوم`}</p></div><span class="cta">احجز الآن ‹</span></div>`;
+  }).join("");
+  $("#hero").querySelectorAll(".hcard").forEach(c => c.onclick = () => location.hash = c.dataset.go);
+}
+function route() {
+  const p = location.hash === "#seven" ? "seven" : location.hash === "#five" ? "five" : "home";
+  document.querySelectorAll(".page").forEach(s => s.classList.toggle("on", s.id === "pg-" + p));
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.p === p));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function tick() {
+  const n = new Date();
+  $("#clk").textContent = n.toLocaleTimeString("en-GB");
+  $("#dte").textContent = n.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" });
+}
+$("#shefra").onclick = e => { e.preventDefault(); window.open(waLink(DEV_NUMBER, "مرحباً SHEFRA، أريد الاستفسار عن خدمات تطوير المواقع."), "_blank", "noopener"); };
+
+(async function start() {
+  try { await store.init(); } catch (e) { console.error(e); toast("تعذر تحميل Firebase، تحقق من الاتصال والإعدادات"); }
+  renderHero();
+  Object.keys(FIELDS).forEach(createField);
+  addEventListener("hashchange", route); route();
+  tick(); setInterval(tick, 1000);
+  setTimeout(() => $("#loader").classList.add("off"), 600);
+})();
+</script>
+</body>
+</html>
